@@ -12,7 +12,7 @@ $container->setParameter('lexty.websocketserver.payload.class', 'MyConnectionCla
 // MyPayloadClass must implements PayloadInterface
 $container->setParameter('lexty.websocketserver.connection.class', 'MyPayloadClass');
 
-$server = new Server('localhost', 8080, '/tmp/websocketserver.pid', 1, $container);
-$server->registerApplication('/chat', new Chat)
-$server->run();
+$server = new Server('localhost', 8080, '/tmp/websocketserver.pid', 1, $container)
+    ->registerApplication('/chat', new Chat)
+    ->run();
 ```
